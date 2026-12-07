@@ -8,6 +8,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
+#include "PerlinProcterrain.h"
 
 
 ADNFP415Projectile::ADNFP415Projectile() 
@@ -79,6 +80,14 @@ void ADNFP415Projectile::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 
 		MatInstance->SetVectorParameterValue("Color", randColor);
 		MatInstance->SetScalarParameterValue("Frame", frameNum);
+
+		APerlinProcterrain* procTerrain = Cast<APerlinProcterrain>(OtherActor);
+
+		if (procTerrain)
+		{
+			procTerrain->AlterMesh(Hit.ImpactPoint);
+
+		}
 
 	}
 }
