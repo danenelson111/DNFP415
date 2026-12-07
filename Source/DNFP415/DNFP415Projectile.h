@@ -8,6 +8,7 @@
 
 class USphereComponent;
 class UProjectileMovementComponent;
+class UNiagaraSystem;
 
 UCLASS(config=Game)
 class ADNFP415Projectile : public AActor
@@ -33,9 +34,12 @@ class ADNFP415Projectile : public AActor
 
 	UPROPERTY(EditAnywhere)
 		UMaterialInterface* projMat;
-
+		
 	UPROPERTY()
 		UMaterialInstanceDynamic* dmiMat;
+
+	UPROPERTY(EditAnywhere)
+		UNiagaraSystem* colorP;
 
 public:
 	ADNFP415Projectile();
